@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>StudyFlow - Monitoring Tugas Kuliah</title>
+
+  <meta
+    name="description"
+    content="Aplikasi monitoring tugas kuliah untuk mencatat, memantau, dan mengingat deadline tugas mahasiswa."
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">SF</div>
+        <div>
+          <h1>StudyFlow</h1>
+          <p>Task Monitoring</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+  <a href="#" class="menu-item active">
+    <span class="menu-icon">D</span>
+    <span class="menu-text">
+      <strong>Dashboard</strong>
+      <small>Ringkasan tugas</small>
+    </span>
+  </a>
+
+  <a href="#form-section" class="menu-item">
+    <span class="menu-icon">+</span>
+    <span class="menu-text">
+      <strong>Tambah Tugas</strong>
+      <small>Input tugas baru</small>
+    </span>
+  </a>
+
+  <a href="#calendar-section" class="menu-item">
+  <span class="menu-icon">K</span>
+  <span class="menu-text">
+    <strong>Kalender</strong>
+    <small>Lihat deadline tugas</small>
+  </span>
+</a>
+</nav>
+
+<a href="#history-section" class="menu-item">
+  <span class="menu-icon">R</span>
+  <span class="menu-text">
+    <strong>Riwayat</strong>
+    <small>Aktivitas tugas</small>
+  </span>
+</a>
+
+      <div class="sidebar-footer">
+        <p>Project ANSI</p>
+        <strong>Monitoring Tugas Kuliah</strong>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Aplikasi Mahasiswa</p>
+          <h2>Dashboard Monitoring Tugas</h2>
+        </div>
+
+        <div class="topbar-right">
+  <button class="theme-toggle" id="themeToggle" type="button">
+    Mode Gelap
+  </button>
+
+  <div class="date-box">
+    <span id="todayDate">Hari ini</span>
+  </div>
+          <div class="user-chip">
+            <div class="avatar">M</div>
+            <div>
+              <span>Mahasiswa</span>
+              <small>Semester 4</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">Kelola tugas dengan lebih rapi</p>
+          <h3>Jangan biarkan deadline mengejar kamu.</h3>
+          <p>
+            Catat tugas kuliah, pantau progres, atur prioritas, dan selesaikan
+            pekerjaan tepat waktu dalam satu dashboard yang simpel dan profesional.
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <span>Deadline Terdekat</span>
+          <strong id="nearestDeadline">Belum ada tugas</strong>
+          <p id="nearestCourse">Tambahkan tugas pertamamu</p>
+        </div>
+      </section>
+
+      <!-- STATISTICS -->
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div>
+            <p>Total Tugas</p>
+            <h3 id="statTotal">0</h3>
+          </div>
+          <span class="stat-icon">01</span>
+        </article>
+
+        <article class="stat-card">
+          <div>
+            <p>Belum Selesai</p>
+            <h3 id="statActive">0</h3>
+          </div>
+          <span class="stat-icon">02</span>
+        </article>
+
+        <article class="stat-card">
+          <div>
+            <p>Selesai</p>
+            <h3 id="statDone">0</h3>
+          </div>
+          <span class="stat-icon">03</span>
+        </article>
+
+        <article class="stat-card urgent">
+          <div>
+            <p>Deadline Dekat</p>
+            <h3 id="statUrgent">0</h3>
+          </div>
+          <span class="stat-icon">04</span>
+        </article>
+      </section>
+
+      <!-- CONTENT GRID -->
+      <section class="content-grid">
+
+        <!-- FORM SECTION -->
+        <section class="panel form-panel" id="form-section">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Input Data</p>
+              <h3>Tambah Tugas Baru</h3>
+            </div>
+            <span class="panel-badge">Form</span>
+          </div>
+
+          <form id="taskForm" class="task-form">
+            <input type="hidden" id="taskId" />
+
+            <div class="form-group">
+              <label for="taskName">Nama Tugas</label>
+              <input
+                type="text"
+                id="taskName"
+                placeholder="Contoh: Membuat Use Case Diagram"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="courseName">Mata Kuliah</label>
+              <input
+                type="text"
+                id="courseName"
+                placeholder="Contoh: Analisis dan Perancangan Sistem Informasi"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="deadlineDate">Deadline</label>
+                <input type="date" id="deadlineDate" required />
+              </div>
+
+              <div class="form-group">
+                <label for="priorityLevel">Prioritas</label>
+                <select id="priorityLevel" required>
+                  <option value="">Pilih prioritas</option>
+                  <option value="Tinggi">Tinggi</option>
+                  <option value="Sedang">Sedang</option>
+                  <option value="Rendah">Rendah</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="progressValue">Progress Pengerjaan</label>
+              <select id="progressValue" required>
+                <option value="0">0% - Belum mulai</option>
+                <option value="25">25% - Mulai dikerjakan</option>
+                <option value="50">50% - Setengah selesai</option>
+                <option value="75">75% - Hampir selesai</option>
+                <option value="100">100% - Selesai</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="taskNote">Catatan</label>
+              <textarea
+                id="taskNote"
+                rows="4"
+                placeholder="Tambahkan catatan singkat, detail tugas, atau link referensi..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitButton">
+              Simpan Tugas
+            </button>
+
+            <button type="button" class="btn-secondary hidden" id="cancelEditButton">
+              Batalkan Edit
+            </button>
+          </form>
+        </section>
+
+        <!-- SUMMARY PANEL -->
+        <section class="panel summary-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Progress</p>
+              <h3>Ringkasan Produktivitas</h3>
+            </div>
+            <span class="panel-badge">Live</span>
+          </div>
+
+          <div class="overall-progress">
+            <div class="progress-circle">
+              <span id="completionRate">0%</span>
+            </div>
+            <div>
+              <h4>Tingkat Penyelesaian</h4>
+              <p>
+                Semakin tinggi persentasenya, semakin baik manajemen tugas kuliahmu.
+              </p>
+            </div>
+          </div>
+
+          <div class="mini-info">
+            <div>
+              <span>Tugas Prioritas Tinggi</span>
+              <strong id="highPriorityCount">0</strong>
+            </div>
+            <div>
+              <span>Tugas Hari Ini</span>
+              <strong id="todayTaskCount">0</strong>
+            </div>
+            <div>
+              <span>Lewat Deadline</span>
+              <strong id="overdueCount">0</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- CALENDAR VIEW -->
+<section class="panel calendar-panel" id="calendar-section">
+  <div class="panel-header calendar-header">
+    <div>
+      <p class="eyebrow">Kalender Deadline</p>
+      <h3>Kalender Tugas Kuliah</h3>
+    </div>
+
+    <div class="calendar-controls">
+      <button type="button" id="prevMonthBtn">Sebelumnya</button>
+      <span id="calendarMonthTitle">Bulan</span>
+      <button type="button" id="nextMonthBtn">Berikutnya</button>
+    </div>
+  </div>
+
+  <div class="calendar-weekdays">
+    <span>Min</span>
+    <span>Sen</span>
+    <span>Sel</span>
+    <span>Rab</span>
+    <span>Kam</span>
+    <span>Jum</span>
+    <span>Sab</span>
+  </div>
+
+  <div class="calendar-grid" id="calendarGrid"></div>
+</section>
+
+<!-- HISTORY SECTION -->
+<section class="panel history-panel" id="history-section">
+  <div class="panel-header history-header">
+    <div>
+      <p class="eyebrow">Riwayat Aktivitas</p>
+      <h3>Riwayat Tugas</h3>
+    </div>
+
+    <button type="button" class="btn-clear-history" id="clearHistoryBtn">
+      Bersihkan Riwayat
+    </button>
+  </div>
+
+  <div id="historyList" class="history-list"></div>
+
+  <div id="emptyHistory" class="empty-state">
+    <div class="empty-icon">R</div>
+    <h4>Belum ada riwayat</h4>
+    <p>
+      Aktivitas seperti tambah, edit, hapus, dan ubah status tugas akan muncul di sini.
+    </p>
+  </div>
+</section>
+      <!-- TASK LIST -->
+      <section class="panel task-panel" id="task-section">
+        <div class="panel-header task-header">
+          <div>
+            <p class="eyebrow">Manajemen Tugas</p>
+            <h3>Daftar Tugas Kuliah</h3>
+          </div>
+
+          <div class="filter-group">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Cari tugas atau mata kuliah..."
+            />
+
+            <select id="statusFilter">
+              <option value="Semua">Semua Status</option>
+              <option value="Belum Selesai">Belum Selesai</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+
+            <select id="priorityFilter">
+              <option value="Semua">Semua Prioritas</option>
+              <option value="Tinggi">Tinggi</option>
+              <option value="Sedang">Sedang</option>
+              <option value="Rendah">Rendah</option>
+            </select>
+
+            <select id="sortFilter">
+              <option value="deadline">Deadline Terdekat</option>
+              <option value="priority">Prioritas Tertinggi</option>
+              <option value="progress">Progress Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">SF</div>
+          <h4>Belum ada tugas</h4>
+          <p>
+            Tambahkan tugas pertamamu agar dashboard mulai menampilkan data.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast hidden">
+    <span id="toastMessage">Berhasil</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
